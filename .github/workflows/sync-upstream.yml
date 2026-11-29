@@ -49,6 +49,7 @@ jobs:
             -f commit_message="chore: merge upstream main into personal"
 
       - name: Disable imported upstream workflows
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.HERMES_SYNC_TOKEN }}
         shell: bash
