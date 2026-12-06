@@ -31,8 +31,17 @@ import { zhProjects } from './zh_projects'
 import { zhSharedMetrics } from './zh_shared_metrics'
 import { zhThemePicker } from './zh_theme_picker'
 import { zhUpdateChannel } from './zh_update_channel'
+import { zhUpdateWait } from './zh_update_wait'
 
 export const zhOverrides = {
+  githubPrLink: {
+    stateMerged: '已合并',
+    stateOpen: '开放',
+    stateDraft: '草稿',
+    stateClosed: '已关闭',
+    branch: '分支',
+    privateRepo: '私有仓库'
+  },
   simplifiedAgents: simplifiedAgentsCopy['zh'],
   gatewayGroupOpen: {
     opening: '正在打开群聊…',
@@ -3857,6 +3866,7 @@ export const zhOverrides = {
     changeLogOther: '其他改进',
     changeLogFallbackLabel: '本次更新',
     changeLogFallbackItem: '改进与修复',
+    wait: zhUpdateWait,
     applyStatus: {
       preparing: '正在更新后端…',
       pulling: '后端更新中…',

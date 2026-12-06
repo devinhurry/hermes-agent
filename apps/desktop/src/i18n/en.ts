@@ -18,6 +18,7 @@ import { enErrorLayers } from './en_error_layers'
 import { enExternalOpenFailed } from './en_external_open'
 import { enFirstRun } from './en_first_run'
 import { enGatewayHost } from './en_gateway_host'
+import { enGithubPrLink } from './en_github_pr'
 import { enInbox } from './en_inbox'
 import { enLocalModels } from './en_local_models'
 import { enMemoryLayers } from './en_memory_layers'
@@ -37,12 +38,14 @@ import { enSharedMetrics } from './en_shared_metrics'
 import { enThemePicker } from './en_theme_picker'
 import { enUninstallSection } from './en_uninstall_section'
 import { enUpdateChannel } from './en_update_channel'
+import { enUpdateWait } from './en_update_wait'
 import { simplifiedAgentsCopy } from './simplified-agents'
 import type { Translations } from './types'
 
 export const en: Translations = {
   simplifiedAgents: simplifiedAgentsCopy['en'],
   externalOpenFailed: enExternalOpenFailed,
+  githubPrLink: enGithubPrLink,
   sharedMetrics: enSharedMetrics,
   sandbox: enSandbox,
   appTour: enAppTour,
@@ -3999,6 +4002,7 @@ export const en: Translations = {
     changeLogOther: 'Other improvements',
     changeLogFallbackLabel: 'In this update',
     changeLogFallbackItem: 'Improvements and fixes',
+    wait: enUpdateWait,
     applyStatus: {
       preparing: 'Updating backend…',
       pulling: 'Backend updating…',

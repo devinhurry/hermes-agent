@@ -29,9 +29,18 @@ import { ruProjects } from './ru_projects'
 import { ruSharedMetrics } from './ru_shared_metrics'
 import { ruThemePicker } from './ru_theme_picker'
 import { ruUpdateChannel } from './ru_update_channel'
+import { ruUpdateWait } from './ru_update_wait'
 import { simplifiedAgentsCopy } from './simplified-agents'
 
 export const ruOverrides = {
+  githubPrLink: {
+    stateMerged: 'Слит',
+    stateOpen: 'Открыт',
+    stateDraft: 'Черновик',
+    stateClosed: 'Закрыт',
+    branch: 'Ветка',
+    privateRepo: 'Приватный репозиторий'
+  },
   simplifiedAgents: simplifiedAgentsCopy['ru'],
   gatewayGroupOpen: {
     opening: 'Открываем групповой чат…',
@@ -3192,6 +3201,7 @@ export const ruOverrides = {
     changeLogOther: 'Другие улучшения',
     changeLogFallbackLabel: 'В этом обновлении',
     changeLogFallbackItem: 'Улучшения и исправления',
+    wait: ruUpdateWait,
     applyStatus: {
       preparing: 'Обновляем бэкенд…',
       pulling: 'Бэкенд обновляется…',

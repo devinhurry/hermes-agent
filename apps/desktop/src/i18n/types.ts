@@ -24,6 +24,7 @@ import type { GatewayGroupOpenCopy, SkillDeepLinkCopy } from './types_deep_links
 import type { ExternalOpenFailedCopy } from './types_external_open'
 import type { FirstRunCopy } from './types_first_run'
 import type { GatewayHostTranslations } from './types_gateway_host'
+import type { GithubPrLinkCopy } from './types_github_pr'
 import type { InboxCopy } from './types_inbox'
 import type { MemoryLayersTranslations } from './types_memory_layers'
 import type { ModelMenuTranslations } from './types_model_menu'
@@ -41,6 +42,7 @@ import type { SharedMetricsTranslations } from './types_shared_metrics'
 import type { ThemePickerCopy } from './types_theme_picker'
 import type { UninstallSectionTranslations } from './types_uninstall_section'
 import type { UpdateChannelCopy } from './types_update_channel'
+import type { UpdateWaitCopy } from './types_update_wait'
 
 /** The locales compiled into the app (`TRANSLATIONS`). */
 export type BundledLocale = 'en' | 'zh' | 'zh-hant' | 'ja' | 'ar' | 'ru' | 'fr' | 'de' | 'es'
@@ -107,6 +109,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
   inbox: InboxCopy
   firstRun: FirstRunCopy
   externalOpenFailed: ExternalOpenFailedCopy
+  githubPrLink: GithubPrLinkCopy
   intro: {
     stock: Record<string, string[]>
     custom: (label: string) => string[]
@@ -3416,6 +3419,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     changeLogOther: string
     changeLogFallbackLabel: string
     changeLogFallbackItem: string
+    wait: UpdateWaitCopy
     applyStatus: {
       preparing: string
       pulling: string

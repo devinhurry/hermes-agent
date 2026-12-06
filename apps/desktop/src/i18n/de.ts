@@ -28,12 +28,21 @@ import { deProjects } from './de_projects'
 import { deSharedMetrics } from './de_shared_metrics'
 import { deThemePicker } from './de_theme_picker'
 import { deUpdateChannel } from './de_update_channel'
+import { deUpdateWait } from './de_update_wait'
 import { defineLocale, type TranslationOverrides } from './define-locale'
 import { introDe } from './intro-de'
 import { portalComposerCopy } from './portal-composer-copy'
 import { simplifiedAgentsCopy } from './simplified-agents'
 
 export const deOverrides = {
+  githubPrLink: {
+    stateMerged: 'Gemergt',
+    stateOpen: 'Offen',
+    stateDraft: 'Entwurf',
+    stateClosed: 'Geschlossen',
+    branch: 'Branch',
+    privateRepo: 'Privates Repository'
+  },
   simplifiedAgents: simplifiedAgentsCopy['de'],
   gatewayGroupOpen: {
     opening: 'Gruppenchat wird geöffnet…',
@@ -4463,6 +4472,7 @@ export const deOverrides = {
     changeLogOther: 'Weitere Verbesserungen',
     changeLogFallbackLabel: 'In diesem Update',
     changeLogFallbackItem: 'Verbesserungen und Fehlerbehebungen',
+    wait: deUpdateWait,
     applyStatus: {
       preparing: 'Aktualisiert Backend…',
       pulling: 'Backend wird aktualisiert…',
