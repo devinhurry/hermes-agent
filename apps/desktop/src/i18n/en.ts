@@ -3527,8 +3527,6 @@ export const en: Translations = {
       statusNeedsInput: 'Needs input',
       statusDelegatingSimple: count => `${count} running`,
       statusDelegatingAdvanced: count => `${count} ${count === 1 ? 'subagent' : 'subagents'}`,
-      statusBackgroundSimple: 'Running',
-      statusBackgroundAdvanced: 'Background job',
       popoverWorkingSimple: count => `Writing reply · ${count} ${count === 1 ? 'task' : 'tasks'} running`,
       popoverWorkingAdvanced: count => `Writing reply · ${count} ${count === 1 ? 'subagent' : 'subagents'} running`,
       popoverDelegatingSimple: count => `Finishing up · ${count} ${count === 1 ? 'task' : 'tasks'} left`,
@@ -5246,6 +5244,7 @@ export const en: Translations = {
     readOnlyTranscriptSendBlocked: 'This chat is open as a read-only transcript — sending is disabled.',
     machineUnreachable: machine => (machine ? `${machine} is unreachable` : 'Machine unreachable'),
     chatUpdatesPaused: 'Updates and sending paused',
+    chatReconnecting: 'Reconnecting this chat…',
     sessionReconnectFailed: "Couldn't reconnect to this session",
     resumeStrandedTitle: "Couldn't load this session",
     resumeStrandedBody:
