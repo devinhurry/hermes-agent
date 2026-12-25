@@ -11,7 +11,7 @@ import os
 import queue
 import threading
 import time
-from agent.compression_lock_attestation import deferred_session, is_in_place_fenced
+from agent.compaction.compression_lock_attestation import deferred_session, is_in_place_fenced
 from agent.i18n import t
 from agent.prepared_compaction import hand_over, release_for_agent
 from agent.session_activity import format_iteration_progress
@@ -727,6 +727,7 @@ class GatewayTurnHygieneMixin:
             self, session_key, session_entry.session_id, auto_mode=_hyg_codex_auto, history=history,
             approx_tokens=plan.approx_tokens, timeout_seconds=hs.total_ceiling_seconds,
             failure_cooldown_seconds=hs.failure_cooldown_seconds,
+            hard_limit_reached=plan.msg_count >= hs.hard_msg_limit,
         )
         logger.info(
             "Session hygiene (codex app-server): %s (session=%s, mode=%s, ~%s tokens)",
