@@ -30,6 +30,7 @@ from agent.prompt_caching import (
     strip_anthropic_cache_control,
     strip_anthropic_tool_cache_control,
 )
+from agent.quoted_memory_block import relabel_imitated_memory_block
 from agent.repetition_guard import REPETITION_LOOP_INTERRUPTED, is_runaway_repetition
 from agent.runtime_cwd import resolve_agent_cwd
 from agent.surface_switch import (
@@ -341,7 +342,7 @@ def _apply_active_turn_redirect(agent: Any, messages: list[dict[str, Any]], text
     elif visible:
         checkpoint_parts += ["Visible response before the interruption:", visible]
     checkpoint = "\n\n".join(checkpoint_parts)
-    correction = f"[Context from the interrupted assistant response]\n{checkpoint}\n\n{text}"
+    correction = f"[Context from the interrupted assistant response]\n{checkpoint}\n\n{relabel_imitated_memory_block(text)}"
 
     # The live tail is normally user or tool, so an assistant placeholder + correction
     # keeps strict alternation; if the tail is already assistant, the checkpoint is folded
@@ -1223,15 +1224,6 @@ def _provider_overflow_exhausted_result(
         turn_exit_reason="context_compression_exhausted",
         failure_reason="context_overflow", failure_retryable=False,
     )
-
-
-def _arm_fallback_restart(agent, _retry) -> None:
-    """After a successful fallback activation: arm ``restart_with_rebuilt_messages``. Callers also
-    zero ``retry_count`` / ``compression_attempts`` and ``break`` the retry loop; the restart
-    re-enters ``prepare_iteration``, the single owner that rebinds the system prompt to the new
-    route, and rebuilds the request from it."""
-    _retry.primary_recovery_attempted = False
-    _retry.restart_with_rebuilt_messages = True
 
 
 def _ensure_cached_system_prompt_static(agent, system_message=None) -> None:
