@@ -143,6 +143,9 @@ export const ruOverrides = {
   boot: ruBoot.boot,
   notifications: {
     region: 'Уведомления',
+    providerAuth: {
+      signInExpired: provider => `Срок действия входа в ${provider} истёк. Войдите снова.`
+    },
     hide: 'Скрыть',
     show: 'Показать',
     more: count =>
@@ -1883,6 +1886,12 @@ export const ruOverrides = {
       noFindings: 'Находок безопасности нет.',
       installStarted: name => `Установка ${name}...`,
       uninstallStarted: name => `Удаление ${name}...`,
+      uninstallConfirmTitle: name => `Удалить ${name}?`,
+      uninstallConfirmBody: name =>
+        `${name} будет удалён у этого агента. Позже его можно снова установить из хаба навыков.`,
+      updateOneUnsupported:
+        'Hermes, на котором работает этот агент, слишком старый, чтобы обновить один навык. Используйте «Обновить установленные» или обновите этот Hermes.',
+      updateSkillStarted: name => `Обновление ${name}...`,
       updateStarted: 'Обновление установленных навыков...',
       actionFailed: 'Действие с навыком не удалось',
       actionLog: 'Журнал действий',
@@ -3251,6 +3260,7 @@ export const ruOverrides = {
     removeAttachment: label => `Удалить ${label}`,
     dictating: 'Диктовка',
     preparingAudio: 'Подготовка аудио',
+    tapToHearReply: 'Нажмите, чтобы услышать ответ',
     speakingResponse: 'Зачитывает ответ',
     readingAloud: 'Читает вслух',
     themeSuggestions: 'Предложения тем desktop',

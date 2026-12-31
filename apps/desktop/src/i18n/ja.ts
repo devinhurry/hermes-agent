@@ -181,6 +181,9 @@ export const jaOverrides = {
 
   notifications: {
     region: '通知',
+    providerAuth: {
+      signInExpired: provider => `${provider} のサインインの有効期限が切れました。もう一度サインインしてください。`
+    },
     hide: '非表示',
     show: '表示',
     more: count => `他 ${count} 件の通知`,
@@ -1714,7 +1717,13 @@ export const jaOverrides = {
       searching: '検索中…',
       noResults: '一致するスキルがハブにありません。',
       installed: 'インストール済み',
-      installStarted: name => `「${name}」をインストール中…`
+      installStarted: name => `「${name}」をインストール中…`,
+      uninstallConfirmTitle: name => `「${name}」を削除しますか？`,
+      uninstallConfirmBody: name => `「${name}」をこのエージェントからアンインストールします。後でスキルハブから再インストールできます。`,
+      uninstallStarted: name => `「${name}」を削除中…`,
+      updateOneUnsupported:
+        'このエージェントが動作している Hermes は古いため、スキルを 1 つだけ更新することはできません。「Update installed」を使うか、その Hermes を更新してください。',
+      updateSkillStarted: name => `「${name}」を更新中…`
     },
     tabSkills: 'スキル',
     tabToolsets: 'ツールセット',
@@ -3030,6 +3039,7 @@ export const jaOverrides = {
     removeAttachment: label => `${label} を削除`,
     dictating: '口述中',
     preparingAudio: '音声を準備中',
+    tapToHearReply: 'タップして応答を聞く',
     speakingResponse: '応答を読み上げ中',
     readingAloud: '読み上げ中',
     themeSuggestions: 'デスクトップテーマの候補',

@@ -456,6 +456,9 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
 
   notifications: {
     region: string
+    providerAuth: {
+      signInExpired: (provider: string) => string
+    }
     hide: string
     show: string
     more: (count: number) => string
@@ -2227,6 +2230,10 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       noFindings: string
       installStarted: (name: string) => string
       uninstallStarted: (name: string) => string
+      uninstallConfirmTitle: (name: string) => string
+      uninstallConfirmBody: (name: string) => string
+      updateOneUnsupported: string
+      updateSkillStarted: (name: string) => string
       updateStarted: string
       actionFailed: string
       installBlockedTitle: (name: string) => string
@@ -3394,6 +3401,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     removeAttachment: (label: string) => string
     dictating: string
     preparingAudio: string
+    tapToHearReply: string
     speakingResponse: string
     readingAloud: string
     themeSuggestions: string

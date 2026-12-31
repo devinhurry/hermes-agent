@@ -408,6 +408,9 @@ export const en: Translations = {
 
   notifications: {
     region: 'Notifications',
+    providerAuth: {
+      signInExpired: provider => `${provider} sign-in expired. Sign in again.`
+    },
     hide: 'Hide',
     show: 'Show',
     more: count => `${count} more ${count === 1 ? 'notification' : 'notifications'}`,
@@ -2455,7 +2458,13 @@ export const en: Translations = {
       findings: count => `${count} finding${count === 1 ? '' : 's'}`,
       noFindings: 'No security findings.',
       installStarted: name => `Installing ${name}...`,
-      uninstallStarted: name => `Uninstalling ${name}...`,
+      uninstallStarted: name => `Removing ${name}...`,
+      uninstallConfirmTitle: name => `Remove ${name}?`,
+      uninstallConfirmBody: name =>
+        `${name} will be removed from this agent. You can reinstall it from the skill hub later.`,
+      updateOneUnsupported:
+        'The Hermes this agent runs on is too old to update a single skill. Use “Update installed”, or update that Hermes.',
+      updateSkillStarted: name => `Updating ${name}...`,
       updateStarted: 'Updating installed skills...',
       actionFailed: 'Skill action failed',
       installBlockedTitle: name => `Couldn't install ${name}`,
@@ -3899,6 +3908,7 @@ export const en: Translations = {
     removeAttachment: label => `Remove ${label}`,
     dictating: 'Dictating',
     preparingAudio: 'Preparing audio',
+    tapToHearReply: 'Tap to hear the reply',
     speakingResponse: 'Speaking response',
     readingAloud: 'Reading aloud',
     themeSuggestions: 'Desktop theme suggestions',

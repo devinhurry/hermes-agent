@@ -453,6 +453,9 @@ export const esOverrides = {
   boot: esBoot.boot,
   notifications: {
     region: 'Notificaciones',
+    providerAuth: {
+      signInExpired: provider => `${provider}: el inicio de sesión ha caducado. Vuelve a iniciar sesión.`
+    },
     hide: 'Ocultar',
     show: 'Mostrar',
     more: count => `${count} ${count === 1 ? 'notificación más' : 'notificaciones más'}`,
@@ -2922,6 +2925,12 @@ export const esOverrides = {
       noFindings: 'No se encontraron hallazgos de seguridad.',
       installStarted: name => `Instalando ${name}…`,
       uninstallStarted: name => `Desinstalando ${name}…`,
+      uninstallConfirmTitle: name => `¿Quitar ${name}?`,
+      uninstallConfirmBody: name =>
+        `${name} se quitará de este agente. Puedes volver a instalarlo desde el hub de skills más tarde.`,
+      updateOneUnsupported:
+        'El Hermes en el que funciona este agente es demasiado antiguo para actualizar una sola skill. Usa «Actualizar skills instaladas» o actualiza ese Hermes.',
+      updateSkillStarted: name => `Actualizando ${name}…`,
       updateStarted: 'Actualizando las skills instaladas…',
       actionFailed: 'Falló la acción de la skill',
       installBlockedTitle: (name: string) => `No se pudo instalar ${name}`,
@@ -4430,6 +4439,7 @@ export const esOverrides = {
     removeAttachment: label => `Quitar ${label}`,
     dictating: 'Dictando',
     preparingAudio: 'Preparando audio',
+    tapToHearReply: 'Toca para escuchar la respuesta',
     speakingResponse: 'Respuesta hablada',
     readingAloud: 'Leyendo en voz alta',
     themeSuggestions: 'Sugerencias de tema de escritorio',

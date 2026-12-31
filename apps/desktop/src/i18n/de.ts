@@ -450,6 +450,9 @@ export const deOverrides = {
   boot: deBoot.boot,
   notifications: {
     region: 'Benachrichtigungen',
+    providerAuth: {
+      signInExpired: provider => `${provider}: Anmeldung abgelaufen. Bitte erneut anmelden.`
+    },
     hide: 'Ausblenden',
     show: 'Anzeigen',
     more: count => `${count} weitere ${count === 1 ? 'Benachrichtigung' : 'Benachrichtigungen'}`,
@@ -2929,6 +2932,12 @@ export const deOverrides = {
       noFindings: 'Keine Sicherheitsbefunde.',
       installStarted: name => `${name} wird installiert...`,
       uninstallStarted: name => `${name} wird deinstalliert...`,
+      uninstallConfirmTitle: name => `${name} entfernen?`,
+      uninstallConfirmBody: name =>
+        `${name} wird von diesem Agenten entfernt. Du kannst es später erneut aus dem Skill-Hub installieren.`,
+      updateOneUnsupported:
+        'Das Hermes, auf dem dieser Agent läuft, ist zu alt, um einen einzelnen Skill zu aktualisieren. Verwende „Installierte aktualisieren“ oder aktualisiere dieses Hermes.',
+      updateSkillStarted: name => `${name} wird aktualisiert...`,
       updateStarted: 'Installierte Skills werden aktualisiert...',
       actionFailed: 'Skill-Aktion fehlgeschlagen',
       installBlockedTitle: name => `${name} konnte nicht installiert werden`,
@@ -4439,6 +4448,7 @@ export const deOverrides = {
     removeAttachment: label => `${label} entfernen`,
     dictating: 'Diktiert',
     preparingAudio: 'Bereitet Audio vor',
+    tapToHearReply: 'Zum Anhören der Antwort tippen',
     speakingResponse: 'Spricht Antwort',
     readingAloud: 'Liest vor',
     themeSuggestions: 'Desktop-Theme-Vorschläge',

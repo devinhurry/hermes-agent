@@ -451,6 +451,9 @@ export const frOverrides = {
   boot: frBoot.boot,
   notifications: {
     region: 'Notifications',
+    providerAuth: {
+      signInExpired: provider => `La connexion à ${provider} a expiré. Reconnectez-vous.`
+    },
     hide: 'Masquer',
     show: 'Afficher',
     more: count => `${count} autre ${count === 1 ? 'notification' : 'notifications'}`,
@@ -2937,6 +2940,12 @@ export const frOverrides = {
       noFindings: 'Aucun résultat de scan de sécurité.',
       installStarted: name => `Installation de ${name}...`,
       uninstallStarted: name => `Désinstallation de ${name}...`,
+      uninstallConfirmTitle: name => `Retirer ${name} ?`,
+      uninstallConfirmBody: name =>
+        `${name} sera retiré de cet agent. Vous pourrez le réinstaller depuis le hub de skills plus tard.`,
+      updateOneUnsupported:
+        'Le Hermes sur lequel tourne cet agent est trop ancien pour mettre à jour un seul skill. Utilisez « Mettre à jour les installés » ou mettez ce Hermes à jour.',
+      updateSkillStarted: name => `Mise à jour de ${name}...`,
       updateStarted: 'Mise à jour des skills installés...',
       actionFailed: "Échec de l'action du skill",
       installBlockedTitle: name => `Impossible d'installer ${name}`,
@@ -4446,6 +4455,7 @@ export const frOverrides = {
     removeAttachment: label => `Supprimer ${label}`,
     dictating: 'Dictée',
     preparingAudio: "Préparation de l'audio",
+    tapToHearReply: 'Touchez pour écouter la réponse',
     speakingResponse: 'Lecture de la réponse',
     readingAloud: 'Lecture à haute voix',
     themeSuggestions: 'Suggestions de thème du bureau',
